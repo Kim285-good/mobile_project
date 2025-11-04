@@ -1,4 +1,4 @@
-import Index2 from './index';
+import Index, { Index2 } from './index';
 
 export default function Temp(){
     return (

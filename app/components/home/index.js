@@ -1,6 +1,11 @@
 import ScreenHeaderBtn from "../header/ScreenHeaderBtn";
 import Welcome from "./welcome/Welcome";
-export{
+import Nearbyjobs from "./nearby/Nearbyjobs";
+import Popularjobs from "./popular/Popularjobs";
+
+export {
     ScreenHeaderBtn,
-    Welcome
+    Welcome,
+    Nearbyjobs,
+    Popularjobs
 }
