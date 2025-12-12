@@ -8,6 +8,11 @@ const COLORS = {
 
   white: "#F3F4F8",
   lightWhite: "#FAFAFC",
+
+  // 유사도 배지 색상
+  green: "#10B981",  // 매우 유사 (0.8 이상)
+  yellow: "#F59E0B", // 유사 (0.6 이상)
+  red: "#EF4444",    // 보통 (0.6 미만)
 };
 
 const FONT = {

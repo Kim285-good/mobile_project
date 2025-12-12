@@ -9,11 +9,15 @@ import {
 } from "react-native"
 import {useRouter} from "expo-router"
 import styles from './welcome.style'
-import {icons, SIZES} from "../../../../constants"
+import {icons, SIZES, COLORS} from "../../../../constants"
 
 const jobTypes = ["Full-time", "Part-time", "Contractor"]
+const searchTypes = [
+    { label: "회사명", value: "company" },
+    { label: "생산품목", value: "product" }
+]
 
-const Welcome = ({ searchTerm, setSearchTerm, handleClick}) => {
+const Welcome = ({ searchTerm, setSearchTerm, handleClick, searchType, setSearchType}) => {
     const router = useRouter();
     const [activeJobType, setActiveJobType] = useState("Full-time")
 
@@ -23,13 +27,33 @@ const Welcome = ({ searchTerm, setSearchTerm, handleClick}) => {
                 <Text style = {styles.userName}>Hello zizi</Text>
                 <Text style = {styles.welcomeMessage}>Find Your perfect job</Text>
             </View>
+            
+            {/* 검색 타입 선택 */}
+            <View style = {styles.searchTypeContainer}>
+                <FlatList
+                    data={searchTypes}
+                    renderItem={({ item }) => (
+                        <Pressable
+                            style = {styles.searchTypeTab(searchType, item.value)}
+                            onPress={()=> setSearchType(item.value)}>
+                                <Text style={styles.searchTypeTabText(searchType, item.value)}>{item.label}</Text>
+                        </Pressable>
+                    )}
+                    keyExtractor={(item) => item.value}
+                    horizontal
+                    contentContainerStyle = {{gap: SIZES.small}}
+                    showsHorizontalScrollIndicator={false}
+                />
+            </View>
+
             <View style = {styles.searchContainer}>
                 <View style = {styles.searchWrapper}>
                     <TextInput
                         style = {styles.searchInput}
                         value = {searchTerm}
                         onChangeText = {(text) => setSearchTerm(text)}
-                        placeholder="어떤 잡을 원하시나요?"
+                        placeholder={searchType === "company" ? "회사명을 입력하세요" : "생산품목을 입력하세요"}
+                        onSubmitEditing={handleClick}
                     />
                 </View>
                 

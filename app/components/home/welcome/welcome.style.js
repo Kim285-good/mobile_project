@@ -52,6 +52,23 @@ const styles = StyleSheet.create({
     height: "50%",
     tintColor: COLORS.white,
   },
+  searchTypeContainer: {
+    width: "100%",
+    marginTop: SIZES.medium,
+  },
+  searchTypeTab: (activeType, item) => ({
+    paddingVertical: SIZES.small / 2,
+    paddingHorizontal: SIZES.medium,
+    borderRadius: SIZES.medium,
+    borderWidth: 1,
+    borderColor: activeType === item ? COLORS.tertiary : COLORS.gray2,
+    backgroundColor: activeType === item ? COLORS.tertiary + "20" : "transparent",
+  }),
+  searchTypeTabText: (activeType, item) => ({
+    fontFamily: FONT.medium,
+    fontSize: SIZES.medium,
+    color: activeType === item ? COLORS.tertiary : COLORS.gray2,
+  }),
   tabsContainer: {
     width: "100%",
     marginTop: SIZES.medium,

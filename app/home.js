@@ -3,16 +3,36 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, icons, images } from '../constants';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import ScreenHeaderBtn from './components/header/ScreenHeaderBtn';
 import { Welcome, Nearbyjobs, Popularjobs } from './components/home';
+import { jobAPI } from '../utils/api';
 
 export default function Home() {
+    const router = useRouter();
     const [searchTerm, setSearchTerm] = useState("");
+    const [searchType, setSearchType] = useState("company"); // "company" or "product"
     
-    const handleClick = () => {
-        // 검색 로직 추가
-        console.log("Searching for:", searchTerm);
+    const handleClick = async () => {
+        if (!searchTerm.trim()) {
+            return;
+        }
+        
+        try {
+            // 검색 타입 매핑: "product" -> "products"
+            const apiSearchType = searchType === 'product' ? 'products' : 'company';
+            
+            // 검색 결과 페이지로 이동하면서 검색어와 타입 전달
+            router.push({
+                pathname: '/search-results',
+                params: {
+                    query: searchTerm,
+                    type: apiSearchType,
+                }
+            });
+        } catch (error) {
+            console.error("Search error:", error);
+        }
     }
 
     return (
@@ -35,6 +55,8 @@ export default function Home() {
                     searchTerm={searchTerm}
                     setSearchTerm={setSearchTerm}
                     handleClick={handleClick}
+                    searchType={searchType}
+                    setSearchType={setSearchType}
                 />
                 <Popularjobs />
                 <Nearbyjobs />
